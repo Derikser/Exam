@@ -1,0 +1,66 @@
+using System;
+using System.Linq;
+namespace StudentClass { 
+    public class Student 
+    { 
+        private string name; 
+        private string surname; 
+        private int[] grades; 
+        public string Name
+        { get 
+            { return name; } 
+            set 
+            { name = value; } } 
+        public string Surname 
+        { get { return surname; }
+            set { surname = value; } } 
+        public int[] Grades
+        {
+            get
+            {
+                return grades;
+            }
+            set { grades = value; }
+        }
+            public Student() 
+        { grades = new int[10]; }
+        public void AddGrade(int newGrade) {         
+            
+            for (int i = 0; i < grades.Length - 1; i++)
+            {
+            grades[i] = grades[i + 1];
+            }            
+            grades[grades.Length - 1] = newGrade;         }
+        public double GetAverageGrade()         {
+            int sum = 0;            
+            int count = 0;
+            foreach (int grade in grades)
+            {
+                if (grade > 0)
+                {
+                    sum += grade;
+                    count++;
+                }
+            }
+            return count > 0 ? (double)sum / count : 0;
+        }
+    }
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Student student = new Student();
+            student.Name = "Иван"; student.Surname = "Иванов";
+             int[] initialGrades = { 5, 4, 5, 3, 4, 5, 4, 5, 3, 4 };
+            student.Grades = initialGrades;
+            Console.WriteLine($"Студент: {student.Name} {student.Surname}");
+            Console.WriteLine("Оценки: " + string.Join(", ", student.Grades));
+            Console.WriteLine($"Средний балл: {student.GetAverageGrade():F2}");
+             student.AddGrade(5);
+            Console.WriteLine("\nПосле добавления оценки 5:");
+            Console.WriteLine("Оценки: " + string.Join(", ", student.Grades));
+            Console.WriteLine($"Средний балл: {student.GetAverageGrade():F2}");
+            Console.ReadKey();
+        }
+    }
+}
